@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
@@ -616,12 +617,11 @@ deleting it leaves an extremal square? The arguments here
 do not determine $a(18)$.
 
 \section*{Data availability}
-The indexed table, labelled matrices, Python verification sources,
-Lean sources and verification records are held locally. The GitHub repository
-and Zenodo archive listed in the References are intended publication
-locations.
-The Zenodo placeholder will be replaced after the first publication
-on Zenodo, once the author supplies the verified official DOI.
+The indexed table, six labelled matrices, Python verification code,
+Lean proofs and verification records are available in the GitHub
+repository and archived on Zenodo~\cite{project}. The Zenodo DOI
+identifies the collection across releases. The repository also
+provides the article in \LaTeX{} and PDF formats.
 
 \section*{AI use disclosure}
 Large language models were used as research and drafting assistants
@@ -720,8 +720,8 @@ Lean 4.36.0, release of 16 November 2026.
 
 \bibitem{project}
 C. Corti, \emph{Six rectangular Zarankiewicz thresholds and a square of order 17},
-Planned GitHub repository and Zenodo archive, 2026 (DOI placeholder).
+GitHub repository and Zenodo archive, 2026.
 \url{https://github.com/carcorti/A006617},
-\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+\url{https://doi.org/10.5281/zenodo.25283845}.
 \end{thebibliography}
 \end{document}

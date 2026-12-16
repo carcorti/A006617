@@ -6,9 +6,9 @@ from pathlib import Path
 from hashlib import sha256
 
 root = Path(__file__).resolve().parents[2]
-tex = (root/'paper/A006617_v2.tex').read_bytes()
+tex = (root/'paper/A006617.tex').read_bytes()
 if not __debug__: raise RuntimeError('Assertions required')
-assert sha256(tex).hexdigest() == 'f13ed08a6d01c4c2d930753a0663d6a5c7cc82bde24b0f3f37828d85747aed72'
+assert sha256(tex).hexdigest() == 'bb2fd746418fcc99e612e665051b7b2cedc54f4debe74e116ca4df3b739483e0'
 table, *blocks = (root/'outputs/candidate/candidate.txt').read_text().split('\n\n')
 assert table+'\n\n' == (root/'data/b006617.txt').read_text()
 assert table.splitlines()[:10] == (root/'outputs/post/history/b006617.txt').read_text().splitlines()[:10]

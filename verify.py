@@ -74,7 +74,7 @@ def replay(work):
     put("outputs/post/history/b006617.txt", prefix)
     put("outputs/candidate/candidate.txt", candidate)
     for name in ("src/check.py", "check/test_check.py", "check/test_review.py",
-                 "formal/compare.py", "formal/Witness.lean", "paper/A006617_v2.tex"):
+                 "formal/compare.py", "formal/Witness.lean", "paper/A006617.tex"):
         put(name, (ROOT / name).read_bytes())
     for name in ("result", "exit"):
         put("runs/official/" + name, (ROOT / "run" / name).read_bytes())

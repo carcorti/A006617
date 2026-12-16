@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying article. The date and version are proposed. The DOI is a placeholder pending deposit."
+message: "Please cite the accompanying article. The Zenodo DOI identifies the collection across releases."
 type: software
 title: "A006617 rectangular Zarankiewicz thresholds and witnesses"
 authors:
@@ -9,10 +9,10 @@ authors:
 abstract: "Six labelled matrices, Python verification and Lean proofs for rectangular Zarankiewicz thresholds, with an extremal square of order 17."
 repository-code: "https://github.com/carcorti/A006617"
 license: MIT
-version: "1.0"
+version: "1.0.1"
 date-released: 2026-12-16
-doi: "10.5281/zenodo.xxxxxxxx"
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+doi: "10.5281/zenodo.25283845"
+url: "https://doi.org/10.5281/zenodo.25283845"
 keywords:
   - Zarankiewicz problem
   - OEIS A006617
@@ -25,5 +25,5 @@ preferred-citation:
     - given-names: Carlo
       family-names: Corti
   year: 2026
-  doi: "10.5281/zenodo.xxxxxxxx"
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: "10.5281/zenodo.25283845"
+  url: "https://doi.org/10.5281/zenodo.25283845"

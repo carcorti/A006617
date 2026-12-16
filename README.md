@@ -2,6 +2,8 @@
 
 Carlo Corti
 
+[Article (PDF)](paper/A006617.pdf) · [LaTeX source](paper/A006617.tex) · [Zenodo collection](https://doi.org/10.5281/zenodo.25283845)
+
 How many ones force two rows of a binary matrix to have three ones in
 common? For [OEIS A006617](https://oeis.org/A006617) the matrix has
 `n` rows and `n+1` columns. Any two distinct rows and any three distinct
@@ -25,7 +27,7 @@ above the largest weight avoiding an all-one 2 by 3 submatrix.
   For order 17, remove column O to obtain a square of weight 102 and
   threshold 103 for [A006613](https://oeis.org/A006613). The square
   result is separate from the rectangular table.
-- [Article](paper/A006617_v2.tex) gives the constructions and upper
+- [Article](paper/A006617.tex) gives the constructions and upper
   bounds. For orders 12 to 14 it uses the entries 63, 71 and 75 at
   (rows, columns) = (12,13), (13,14) and (13,15) in
   [Kay, Table A.2, p. 37](https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf#page=37).
@@ -94,28 +96,32 @@ square. Lean also verifies auxiliary upper bounds. The Python programs,
 the extension graph and the first four rectangular terms in the table
 above are outside the formal proof.
 
-## Check the article
+## Rebuild the article
 
 With pdfLaTeX and the packages listed in the preamble (including Latin
 Modern, AMS, booktabs, microtype, geometry, xcolor and hyperref), run
-the following from the root. This checks references without creating a PDF.
+the following from the root. It builds a separate PDF in a temporary
+directory and prints its path. Keep the distributed PDF in place for
+the checksum verification. TeX distributions and font versions may
+affect the bytes of a local build.
 
 ~~~sh
 (
   set -e
   build=$(mktemp -d)
-  trap 'rm -rf -- "$build"' EXIT
+  export SOURCE_DATE_EPOCH=1797379200
   for pass in 1 2 3; do
-    pdflatex -draftmode -no-shell-escape -halt-on-error -interaction=nonstopmode \
-      -output-directory="$build" paper/A006617_v2.tex
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+      -output-directory="$build" paper/A006617.tex > "$build/pass-$pass.txt"
   done
-  if grep -E 'LaTeX Warning|Package .* Warning|Overfull|Underfull|^!' "$build/A006617_v2.log"; then exit 1; fi
+  if grep -E 'Warning|warning:|Overfull|Underfull|Missing character|^!' "$build/A006617.log"; then exit 1; fi
+  echo "$build/A006617.pdf"
 )
 ~~~
 
 ## Citation and license
 
 See [CITATION.cff](CITATION.cff) and the [MIT license](LICENSE).
-The version and date are provisional. The project Zenodo DOI is a
-placeholder pending deposit. External papers are identified in the article
-and remain with their respective rights holders.
+For this package use [GitHub release v1.0.1](https://github.com/carcorti/A006617/releases/tag/v1.0.1).
+The Zenodo DOI identifies the series across releases. External papers
+are cited in the article and remain with their respective rights holders.
