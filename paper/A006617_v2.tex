@@ -1,0 +1,727 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C91}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{Z}
+\title{Six rectangular Zarankiewicz thresholds and a square of order 17}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\hypersetup{pdfauthor={Carlo Corti},pdftitle={Six rectangular Zarankiewicz thresholds and a square of order 17}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many ones in an $n\times(n+1)$ binary matrix force two rows to
+share three ones? For $12\le n\le17$ the answers are
+$64,72,81,91,98,106$. The first three rely on three exact values
+tabulated by Kay, the third via row deletion. A biplane supplies five
+of the six lower bounds. For the last we construct a cyclic array of
+weight 105. We show that an avoiding array of weight 106 would need
+a column of weight seven. This forces four rows of weight
+seven to fit into sixteen columns. Their intersections
+then exhaust the allowance of two meetings per pair, forcing
+incompatible column weights. Deleting a column of the cyclic
+array also gives an extremal square of order 17 and weight 102.
+We give self-contained proofs for the last three rectangular thresholds
+and the square threshold. Lean verifies the two largest rectangular
+cases, their auxiliary bounds and the square case.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 05C35,
+Secondary 05B05, 05D05.
+
+\smallskip
+\noindent\textbf{Key words and phrases.} Zarankiewicz problem, binary
+matrix, biplane, cyclic construction, OEIS A006617, OEIS A006613.
+
+\section{The two thresholds}
+
+Write $\Z(m,N)=z(m,N;2,3)$ for the greatest number of ones in an
+$m\times N$ binary matrix in which each pair of distinct rows has
+at most two common ones~\cite[Definitions 1.2--1.3]{kay}. We call
+such a matrix \emph{avoiding} and its number of ones its \emph{weight}.
+The two rows and the three columns of a forbidden all-one submatrix
+may be anywhere. Three rows supported on the same two columns are
+allowed. In particular the roles of the two dimensions matter.
+
+Let $a(n)$ be the least $k$ such that every $n\times(n+1)$ binary
+matrix of weight exactly $k$ contains the forbidden submatrix. This is
+Irvine's formulation of OEIS A006617~\cite{oeis}. Write $s(n)$ for the
+square analogue A006613~\cite{square}. Erasing ones preserves avoidance,
+so a maximizer gives examples of every smaller nonnegative weight.
+For $m\ge2$ and $N\ge3$ the full matrix is forbidden, so
+$\Z(m,N)<mN$. Thus the forcing weight is attainable, and the same
+threshold applies whether we require exactly or at least $k$ ones. We obtain
+\[
+ a(n)=\Z(n,n+1)+1,\qquad s(n)=\Z(n,n)+1
+\]
+on the respective domains $n\ge2$ and $n\ge3$.
+
+\begin{theorem}\label{main}
+The rectangular maxima and thresholds are
+\[
+\begin{array}{c|rrrrrr}
+ n&12&13&14&15&16&17\\ \hline
+ \Z(n,n+1)&63&71&80&90&97&105\\
+ a(n)&64&72&81&91&98&106
+\end{array}
+\]
+For $n=12,13,14$ we assume the upper bounds
+$\Z(12,13)\le63$, $\Z(13,14)\le71$ and $\Z(13,15)\le75$,
+respectively, from the exact values computed by
+Kay~\cite[Table A.2, p.~37]{kay}. The proofs for $n=15,16,17$
+are independent of Kay's table.
+\end{theorem}
+
+The entry consulted for A006617 lists
+$6,10,14,19,25,30,36,43,51,57$ at indices 2 through 11.
+At $n=2$ only the full matrix is forbidden. For $3\le n\le11$,
+adding one to Kay's entries at $(m,N)=(n,n+1)$ recovers the other
+nine terms. In Kay's table of exact values of $z(m,n;2,3)$, read
+column $m$ and line $n=N$. For example, $\Z(4,5)=13$ whereas
+$\Z(5,4)=14$. We checked the three cells in the typeset table
+at $(N,m)=(13,12),(14,13),(15,13)$. We use these values as
+external inputs without repeating Kay's computations.
+The extension here is relative to this ten-term record. We make no
+claim of priority for the individual values. Our comparisons concern
+this orientation of the forbidden rectangle. The case $n=15$ follows
+from a classical bound and the grid construction. We develop the
+selected-row arguments below for $n=16,17$.
+
+The last two columns of the theorem interact. The upper bound at
+$16\times17$ restricts every row of a putative $17\times17$ matrix
+of weight 103. The lower bound at $17\times18$ supplies a square of
+weight 102 by deletion. We prove $s(17)=103$ in
+Corollary~\ref{sq} and describe why precisely one column of weight
+three can be added to that particular square.
+
+\section{Five rectangles from a biplane}\label{gridsec}
+
+Label the cells of a $4\times4$ grid by $4x+y$ for $0\le x,y\le3$.
+In the classical grid biplane~\cite{grid,earlier}, both rows and columns
+are indexed by cells. An entry is one precisely when the two cells
+agree in exactly one coordinate. Each row and column has weight six.
+Two cells on a common line have the other two cells of that line as
+common neighbours. For cells on different rows and different columns,
+the common neighbours are the two opposite corners completing their
+rectangle. Thus the matrix represents a symmetric $2$-$(16,6,2)$
+design, and every restriction is avoiding.
+
+Delete row labels $I$ and column labels $J$, both contained in
+$\{0,1,2,3\}$. These labels lie on a single grid line.
+Consequently only equal-label entries are zero in the deleted overlap.
+For arbitrary cuts the overlap must be counted separately.
+Here inclusion and exclusion give weight
+\begin{equation}\label{cut}
+ 96-6(|I|+|J|)+|I||J|-|I\cap J|.
+\end{equation}
+The following choices give the required dimensions.
+\begin{center}
+\begin{tabular}{ccllr}
+\toprule
+$n$ & Dimensions & $I$ & $J$ & Weight from \eqref{cut}\\
+\midrule
+12 & $12\times13$ & $\{0,1,2,3\}$ & $\{1,2,3\}$ & 63\\
+13 & $13\times14$ & $\{0,1,2\}$ & $\{2,3\}$ & 71\\
+14 & $14\times15$ & $\{0,1\}$ & $\{3\}$ & 80\\
+15 & $15\times16$ & $\{0\}$ & $\varnothing$ & 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=16$ keep the whole design and append a column supported on
+row 0 alone. The weight becomes 97. In fact every pair of rows
+already meets twice, so no additional column can have weight greater
+than one if the design is kept intact.
+
+Kay's first two entries in Theorem~\ref{main} settle $n=12,13$.
+For $n=14$ the argument is as follows (see also~\cite{earlier}).
+Delete each row
+in turn from an avoiding $14\times15$ matrix of weight $W$. Every
+one survives thirteen times, so
+\[
+ 13W\le14\Z(13,15)\le14\cdot75,\qquad
+ W\le\lfloor1050/13\rfloor=80.
+\]
+Only the last of the three tabulated inputs is needed here.
+
+\section{Counting on selected rows}\label{counts}
+
+Let $d_j$ be the weight of column $j$ and $r_i$ that of row $i$.
+For a set of $k$ rows let $t_j$ count its ones in column $j$.
+Write $Q(u)=u(u-1)$. Counting ordered pairs in each column gives
+\begin{equation}\label{budget}
+ \sum_j Q(t_j)\le 2k(k-1),\qquad
+ Q(u)\ge 2pu-p(p+1)\quad(u,p\in\mathbb Z).
+\end{equation}
+Indeed, each ordered pair meets at most twice, and the difference
+in the second inequality is $(u-p)(u-p-1)$. Equality there holds
+exactly for $u=p,p+1$. Taking all $m$ rows gives the familiar
+bound of Roman~\cite{roman}
+\begin{equation}\label{roman}
+ W\le\frac{m(m-1)}p+\frac{p+1}{2}N\qquad(p\ge1,\ p\in\mathbb Z).
+\end{equation}
+At $(m,N,p)=(15,16,5)$ this gives 90, settling $a(15)=91$.
+At $(16,16,5)$ it gives 96, exactly the weight of the full biplane.
+
+\paragraph{Comparison with other bounds.}
+The following comparisons play no role in the proofs.
+Equation~\eqref{roman} gives 99 at $(16,17,5)$ and
+$325/3$ at $(17,18,6)$. The bound $B^6_2$ of Chen, Horsley and
+Mammoliti~\cite[preprint, pp.~1--2, Theorem 1.1]{chm} gives, with
+$\rho$ the least nonnegative residue of $2(m-1)$ modulo 5,
+\[
+ \frac{2(m-1)-\rho}{5}m+
+ \frac7{35-\rho}\left(15N-m(m-1)+\frac{6\rho m}{7}\right).
+\]
+Here the superscript denotes their parameter $k=6$ and the subscript
+denotes $\lambda=2$. This gives 99 and $3556/33$, respectively.
+The corresponding integer bounds are 99 and 107, two above each
+maximum. At $m=16$ the residue is zero and $B^6_2=A^5_2$, where
+$A^p_2$ denotes the right side of \eqref{roman}. Davies, Gill and
+Horsley~\cite{dgh} generalize the underlying linear programming
+constraints to other forbidden sizes. The exact-value theorem
+in~\cite[preprint, Theorem 1.3]{chm} requires sufficiently large $m$
+and supplies no applicable size guarantee for our six pairs.
+
+For strictness use~\cite[preprint, Theorem 1.5]{chm} with $\lambda=2$,
+$k=5$ and $h=k(k-1)/\lambda+1=11$. The common congruence requires
+$5\mid\bigl(m(m-1)-10N\bigr)$. The expression $m(m-1)-10N$ takes the values
+$70,60,30$ at $(16,17),(16,18),(15,18)$, respectively.
+The additional conditions concern $\lambda(m-1)$ and the distance
+from a critical width. In part~(ii), at $m=16$, $2(m-1)=30$ is
+divisible by five and both $N=17,18$ lie strictly between
+$m(m-1)/\binom62=16$ and $16+11/3$. In part~(i), at $m=15$,
+$2(m-1)=28$ is divisible by four and $21-11/3<18<21=m(m-1)/\binom52$.
+Here $11/3=2h/(k+1)$. Thus $\Z(m,N)<\lfloor A^5_2(m,N)\rfloor$,
+giving upper bounds $98,101,95$, respectively.
+
+\paragraph{Local counts.}
+We shall use the pair count locally. Write $j\sim i$ for an entry
+equal to one. Counting the meetings of row $i$ with the other rows gives
+\begin{equation}\label{dot}
+ \sum_{j\sim i}d_j\le r_i+2(m-1),\qquad
+ \sum_j t_jd_j\le\sum_{i\text{ selected}}r_i+2k(m-1).
+\end{equation}
+The second inequality sums the first over the selected rows.
+If $d_j\le6$ for all $j$, the deficits $6-d_j$ are nonnegative,
+with sum $6N-W$. Even a row containing all the deficits must satisfy
+\begin{equation}\label{margin}
+ 5r_i\le 2(m-1)+6N-W.
+\end{equation}
+
+\begin{lemma}\label{fifteen}
+$\Z(15,17)\le92$ and $\Z(15,18)\le95$.
+\end{lemma}
+\begin{proof}
+For $N=17,18$, inequality~\eqref{roman} at $p=5$ gives $W\le42+3N$.
+By erasure it suffices to exclude equality. At equality all row
+pairs meet twice and all column weights are
+five or six. There are $b=6N-W$ columns of weight five.
+If a row of weight $r$ uses $s$ of these columns, then
+$4\cdot s+5(r-s)=5r-s=28$ by counting its meetings with the other rows.
+Since $0\le s\le r$, the only possibilities are
+$(r,s)=(6,2),(7,7)$. Hence $k=W-90$ rows of weight seven use
+only the $b$ short columns. Applying \eqref{budget} with $p=3$
+to these rows on those columns gives
+\[
+ 2k(k-1)\ge 42k-12b.
+\]
+For $(k,b)=(3,9)$ this requires $12\ge18$, and for $(6,12)$ it
+requires $60\ge108$.
+\end{proof}
+
+\begin{lemma}\label{cap}
+In an avoiding matrix of minimum row weight six or more, the column
+weights are at most six for $N=17$ and at most seven for $N=18$.
+\end{lemma}
+\begin{proof}
+Select $k=N-10$ rows through one column if possible.
+Only these rows need weight at least six. They have at least $5k$ ones
+elsewhere, and each pair can meet at most once more. Applying the
+second inequality of \eqref{budget} with $p=2$ elsewhere yields
+\[
+ k(k-1)\ge 4(5k)-6(N-1)=20k-6(N-1).
+\]
+For $(N,k)=(17,7)$ this says $42\ge44$ and for $(18,8)$ it says
+$56\ge58$. Selecting just the indicated number of rows also excludes
+larger columns.
+\end{proof}
+
+\begin{lemma}\label{sixteen}
+$\Z(16,17)=97$.
+\end{lemma}
+\begin{proof}
+The singleton extension in Section~\ref{gridsec} attains 97.
+At weight 98, deleting any row and applying Lemma~\ref{fifteen}
+gives $r_i\ge6$. Lemma~\ref{cap} now gives $d_j\le6$.
+By \eqref{margin}, $5r_i\le30+4=34$, so every row has weight
+six, contradicting $98>96$. Erasure excludes all larger weights.
+\end{proof}
+
+\section{A cyclic rectangle and its square}\label{cyclic}
+
+Use the eighteen column labels
+\[
+ O,E,F,\quad D_i,U_i,V_i,W_i,X_i\qquad (i\in\mathbb Z/3\mathbb Z).
+\]
+Each of the first five lines below gives three rows by cyclic shift.
+The last two give one row each. A support lists exactly the columns
+containing a one. In the stored array, the rows occur in the order
+$H_i,A_i,B_i,C_i,G_i$ for $i=0,1,2$, followed by $P,Q'$.
+We write $Q'$ for the data label \texttt{Q} to distinguish the row
+from the quadratic $Q(u)$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Row & Support\\
+\midrule
+$H_i$ & $O,D_{i-1},D_{i+1},U_i,V_i,W_i,X_i$\\
+$A_i$ & $E,D_i,U_i,U_{i+1},W_i,X_{i-1}$\\
+$B_i$ & $E,D_i,V_i,V_{i+1},W_{i-1},X_i$\\
+$C_i$ & $F,D_i,W_i,W_{i+1},U_{i-1},V_i$\\
+$G_i$ & $F,D_i,X_i,X_{i+1},U_i,V_{i-1}$\\
+$P$ & $U_0,U_1,U_2,V_0,V_1,V_2$\\
+$Q'$ & $W_0,W_1,W_2,X_0,X_1,X_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lower}
+The displayed matrix is avoiding and has weight 105.
+\end{lemma}
+\begin{proof}
+Its weight is $3\cdot7+14\cdot6$. Rows $P,Q'$ are disjoint and each
+meets every indexed row twice. Two distinct $H$ rows share $O$ and
+one $D$ column. A row of type $A,B,C,G$ at index $i$ has subscripts
+$i,i,i-1,i+1$ among the $U,V,W,X$ columns. Among those letters
+$H_j$ has only subscript $j$, so there are two matches if $i=j$
+and one otherwise. The extra match at $D_i$ occurs exactly when
+$i\ne j$, giving two in either case.
+
+Two distinct rows of the same type among $A,B,C,G$ share $E$ or $F$
+and one column in the letter used twice. For distinct types the table
+counts common $U,V,W,X$ columns only. The first row has index $i$ and
+the second $j$. For each common letter subtract the second row's offsets
+from the first row's offsets. Indeed $i+a=j+b$ precisely when
+$a-b=j-i$ modulo three. Count these differences with multiplicity.
+For example $A_i,C_j$ give $1,-1$ in $U$ and $0,-1$ in $W$.
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+Types & $j-i=0$ & $1$ & $-1$ & Other common columns\\
+\midrule
+$A,B$ or $C,G$ &0&1&1& $E$ or $F$, and $D_i$ if $i=j$\\
+$A,C$ or $B,G$ &1&1&2& $D_i$ if $i=j$\\
+$A,G$ or $B,C$ &1&2&1& $D_i$ if $i=j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Including the last column of the table gives at most two matches
+in every case. In the first line the totals are $2,2,2$,
+in the second $2,1,2$ and in the third $2,2,1$.
+\end{proof}
+
+\begin{corollary}\label{sq}
+$\Z(17,17)=102$ and $s(17)=103$.
+\end{corollary}
+\begin{proof}
+Removing $O$ deletes three ones. By erasure it suffices for the
+upper bound to exclude weight 103. In such an avoiding square,
+deleting any row leaves weight at most 97 by
+Lemma~\ref{sixteen}. Each row therefore weighs at least six.
+By Lemma~\ref{cap} every column weighs at most six, giving at most
+$17\cdot6=102$ ones.
+\end{proof}
+
+The square in Corollary~\ref{sq} continues the range through order 16
+in~\cite{earlier}. All its row and column weights are six, as one
+can check from the supports. To see how
+it can be extended, join two rows when they share fewer than two ones.
+After deletion of $O$, each pair of $H$ rows shares just one $D$
+column. All other intersections are unchanged. Thus the graph is
+$K_3\sqcup K_2\sqcup C_{12}$, with the triangle on the $H$ rows, the isolated
+edge $PQ'$ and the cycle
+\[
+ A_0,C_1,B_2,G_0,A_1,C_2,B_0,G_1,A_2,C_0,B_1,G_2,A_0.
+\]
+Indeed the neighbours of $A_i$ are $C_{i+1},G_{i-1}$ and those of
+$B_i$ are $G_{i+1},C_{i-1}$. A single appended column preserves
+avoidance exactly when its support is a clique in this graph, since
+precisely the pairs in that support gain one meeting. Thus the support of $O$
+is the unique possible support of size three, and no larger support
+is possible. This proves optimality among extensions of this square.
+It does not establish uniqueness of the extremal square.
+The next section removes the restriction on the starting square.
+
+\section{Excluding weight 106}\label{upper}
+
+We first need $\Z(16,18)\le100$. The two weights to exclude,
+101 and 106, lead to the same local configuration. In both arguments
+the minimum row weight will be at least six. Call a row of weight
+seven \emph{heavy}.
+
+\begin{lemma}\label{seven}
+Suppose an avoiding matrix with 18 columns has minimum row weight
+at least six and $(m,W)=(16,101)$ or $(17,106)$. For any column $c$
+of weight seven, its seven incident rows have total weight 43.
+Every row of the matrix then has weight six or seven, and two columns
+are missed by every heavy row.
+\end{lemma}
+\begin{proof}
+Let $S$ be the seven rows incident with $c$. Write their total weight
+as $42+h$ with $h\ge0$. For $j\ne c$ let $x_j$ count the rows of $S$
+through $j$. Their pairs have already met once, so
+\begin{equation}\label{sevenline}
+ 42\ge\sum_{j\ne c} Q(x_j)\ge4(35+h)-6\cdot17=38+4h.
+\end{equation}
+Thus $h=0$ or $1$.
+
+Suppose $h=0$. The remaining rows miss $c$. For $m=16$ these nine
+rows have weight 59 on the other seventeen columns. Inequality
+\eqref{budget} with $p=3$ would give
+$144\ge6\cdot59-12\cdot17=150$.
+
+For $m=17$ the ten remaining rows have weight 64, and
+$180=6\cdot64-12\cdot17$. Equality forces every pair of these rows
+to meet twice. Write $y_j$ for their weights on the seventeen remaining
+columns. Each $y_j$ is three or four, with $4\cdot17-64=4$ of weight three.
+A row of weight $r$ using $s$ of these four short columns satisfies
+$2\cdot s+3(r-s)=3r-s=18$ by counting meetings with the other nine
+rows. As $r\ge6$ and $0\le s\le4$, we obtain $(r,s)=(6,0)$ or
+$(7,3)$, and four rows have weight
+seven. Any two of the four have at least two short columns in common,
+so they cannot share a long column. Each needs four long columns,
+requiring sixteen distinct long columns among the thirteen available.
+
+It follows that $h=1$. Equality in \eqref{sevenline} forces
+$x_j=2$ or $3$. Their sum is 36, so exactly two values are three.
+Call the corresponding columns the triple columns. Within $S$ one
+row is heavy and the other six weigh six. The heavy row has six
+ones outside $c$. Each of these meets at least one other row of $S$,
+and the six other rows can each meet it only once more. Thus, writing
+$T$ for these six columns,
+\[
+ 6\le\sum_{j\in T}(x_j-1)\le6.
+\]
+Every summand is one, so the heavy row misses both triple columns.
+
+A row outside $S$ has at most $2\cdot7=14$ meetings with $S$.
+Each one contributes at least two meetings, with three in a triple
+column. Its weight is at most seven, and equality again requires
+missing both triple columns.
+\end{proof}
+
+\begin{lemma}\label{aux}
+$\Z(16,18)\le100$.
+\end{lemma}
+\begin{proof}
+Suppose $W=101$. By Lemma~\ref{fifteen} each row weighs at least
+$101-95=6$. By Lemma~\ref{cap} each column weighs at most seven.
+If a column weighs seven, Lemma~\ref{seven} gives five heavy rows
+with 35 ones on the sixteen columns other than the two triple
+columns. On these sixteen columns, \eqref{budget} at $p=2$ requires
+\[
+ 40\ge4\cdot35-6\cdot16=44.
+\]
+
+It remains to consider $d_j\le6$ throughout. Now \eqref{margin}
+gives $5r_i\le30+7=37$. Again there are five heavy rows. Let $t_j$
+count the heavy rows meeting column $j$ and retain $d_j$ for its
+full weight. We have
+\[
+ \sum_j t_j=35,\qquad \sum_j Q(t_j)\le40,\qquad
+ \sum_j t_jd_j\le35+5\cdot30=185
+\]
+by \eqref{budget} and \eqref{dot}. The following inequality holds
+on the entire indicated integer domain, independently of avoidance,
+\begin{equation}\label{short}
+ 20t+9d\le56+3td+Q(t)\qquad(0\le t\le d\le6,\quad t,d\in\mathbb Z).
+\end{equation}
+Equivalently, $3(t-3)(6-d)\le(t-1)(t-2)$. For $t\le3$
+the left side is nonpositive. For $t=4,5,6$ it is at most
+$6,6,0$, respectively, by $d\ge t$. Summing \eqref{short} requires
+$3\sum_j t_jd_j+\sum_j Q(t_j)\ge1609-1008=601$.
+Avoidance bounds the same quantity by $3\cdot185+40=595$, giving
+\[
+ 1609=20\cdot35+9\cdot101\le56\cdot18+3\cdot185+40=1603,
+\]
+a contradiction. This also excludes every larger weight by erasure.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Only the upper bound at $17\times18$ remains. By erasure suppose $W=106$.
+Lemma~\ref{aux} gives minimum row weight six or more, and
+Lemma~\ref{cap} bounds the columns by seven. If every column
+weighs at most six, \eqref{margin} gives $5r_i\le32+2=34$,
+contradicting $106>17\cdot6$.
+
+Fix a column of weight seven. Lemma~\ref{seven} gives exactly four
+heavy rows. These have 28 ones, all on the sixteen columns other
+than the two triple columns. With $t_j$ now counting heavy rows,
+\eqref{budget} at $p=1$ gives
+\[
+ 24\ge\sum_j Q(t_j)\ge2\cdot28-2\cdot16=24.
+\]
+Hence on those sixteen columns $t_j$ is one or two. Exactly four
+have $t_j=1$. On the two triple columns $t_j=0$.
+Apply Lemma~\ref{seven} afresh to each column of weight seven,
+including the selected column. Its seven incident rows have total
+weight 43, so exactly one of them is heavy. Thus every such column
+has $t_j=1$ and hence cannot be a triple column. All columns of
+weight seven lie among the four just counted, so their number $q$
+satisfies $q\le4$.
+
+The signed deficits $6-d_j$ sum to $108-106=2$. Their positive
+part sums to $2+q$, since each negative term equals $-1$.
+By \eqref{dot}, each heavy row has a deficit sum of at least
+$6\cdot7-(7+32)=3$ on its support. Since $t_j\le2$ everywhere
+and $t_j=1$ on every negative term, summing over the four rows gives
+\[
+ 12\le\sum_j t_j(6-d_j)\le2(2+q)-q=4+q\le8.
+\]
+This contradiction and Lemma~\ref{lower} give $\Z(17,18)=105$.
+\end{proof}
+
+\section{Verification}\label{verify}
+
+\paragraph{Finite checks.}
+The author ran a serial Python 3.12.3 verifier on the six rectangular
+examples. It reconstructs the labelled matrices from the grid and the
+cyclic supports, checks the dimensions, binary entries and weights, and
+compares their serialization and the proposed term table with the
+stored data. Comparing the ten historical values with the saved
+prefix checks transcription only. Two tests of avoidance use the
+same matrices. One counts set
+bits in the bitwise intersection of each row pair. The other reads all
+six entries for each choice of two rows and three columns. Thus the
+two counts are
+\[
+ \sum_{n=12}^{17}\binom n2=596,\qquad
+ \sum_{n=12}^{17}\binom n2\binom{n+1}3=340049.
+\]
+A separate check reads the stored rows and lists every triple of
+columns in each support. A repeated triple would exhibit a forbidden
+submatrix. The table gives the numbers of distinct triples, equal
+in each case to the sum of $\binom{r_i}3$ over the rows. In the
+profiles $w^f$ denotes $f$ occurrences of weight $w$.
+\begin{center}
+\begin{tabular}{cllr}
+\toprule
+Dimensions & Row weights & Column weights & Triples\\
+\midrule
+$12\times13$ & $5^9\,6^3$ & $3^1\,5^{12}$ & 150\\
+$13\times14$ & $5^7\,6^6$ & $4^2\,5^9\,6^3$ & 190\\
+$14\times15$ & $5^4\,6^{10}$ & $4^1\,5^8\,6^6$ & 240\\
+$15\times16$ & $6^{15}$ & $5^6\,6^{10}$ & 300\\
+$16\times17$ & $6^{15}\,7^1$ & $1^1\,6^{16}$ & 335\\
+$17\times18$ & $6^{14}\,7^3$ & $3^1\,6^{17}$ & 385\\
+$17\times17$ & $6^{17}$ & $6^{17}$ & 340\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $3\binom73+14\binom63=385$. The last line follows by
+deleting $O$ and is outside the six rectangular checks above.
+These checks establish feasibility. The verifier also tests selected
+arithmetic implications from the initial arguments. It counts unordered
+pairs, dividing both sides of the ordered counts by two. Some tests
+concern a case analysis superseded here by \eqref{short}.
+A separate calculation checks all 28 integer pairs in \eqref{short},
+its summed contradiction and the graph after deleting $O$.
+The upper bounds follow from the proofs and, for $n=12,13,14$ only,
+the three specified table entries.
+
+\paragraph{Formal proofs.}
+The formal development~\cite{project} in Lean 4.36.0~\cite{lean} uses the standard
+library (Lean commit \texttt{611c117bfaf7}). A matrix is a Boolean
+function of a finite row index and
+a finite column index. The theorem \texttt{Rect.meaning} identifies
+the pair-intersection condition with the absence of two distinct
+rows and three pairwise distinct columns having all six entries true.
+The theorem \texttt{Rect.least} proves minimality at the exact weight
+by erasing one incidence at a time. The following statements have
+no hypotheses about external tables.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Theorem in namespace \texttt{Rect} & Conclusion\\
+\midrule
+\texttt{bound15x17}, \texttt{bound15x18} & Lemma~\ref{fifteen}\\
+\texttt{bound16x18} & Lemma~\ref{aux}\\
+\texttt{max16}, \texttt{term16} & $\Z(16,17)=97$, $a(16)=98$\\
+\texttt{max17}, \texttt{term17} & $\Z(17,18)=105$, $a(17)=106$\\
+\texttt{square17} & $s(17)=103$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proofs check the two explicit arrays by kernel reduction.
+A separate comparison matched all $16\cdot17+17\cdot18=578$ entries
+with the rectangular witness data. The square is defined by omitting
+the first column, labelled $O$. In the formal sums \texttt{Rect.N}
+denotes list length, so its value on the column list is $N$.
+
+Two proof differences are worth recording. In the ten-row case of
+Lemma~\ref{seven}, \texttt{Rect.ten} replaces the long-column argument
+by a weighted count. On the seventeen remaining columns let $t_j$
+count the four rows of weight seven among the ten. For $y=3,4$,
+\eqref{budget} with $p=2,1$, respectively, gives
+$Q(t)\ge10t-2ty+4y-18$. By \eqref{dot} within the ten rows,
+$\sum_j t_jy_j\le28+4\cdot18=100$. Summation therefore gives
+\[
+ 24\ge\sum_j Q(t_j)\ge280-200+256-306=30.
+\]
+
+At both critical weights, \texttt{Rect.excludeSeven} and
+\texttt{Rect.six} first rule out every column of weight seven.
+For the exclusion at weight 106, with $t_j$ now counting all heavy rows and $b_j$
+indicating the two triple columns, the private lemma \texttt{signedLine} gives
+\[
+ 7t_j+2d_j+2b_j\le t_jd_j+14.
+\]
+For $t_j=0$ we have $d_j\le6$, for $t_j=1$ we have $d_j\le7$
+and $b_j=0$, and for $t_j=2$ we have $b_j=0$. These cases prove
+the inequality. It gives $\sum_j t_jd_j\ge160$, whereas
+\eqref{dot} gives at most $28+4\cdot32=156$.
+
+The proof modules and their imports were replayed in a fresh Lean
+kernel environment with \texttt{leanchecker --fresh}. A combined
+source containing the same proofs also checks with the standard
+library alone. The final threshold theorems use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Replay uses the same kernel implementation. The scope of these
+theorems excludes the Python programs, historical terms, the main
+table at $12\le n\le15$ and the classification of extensions of
+the displayed square.
+
+\section{Conclusion}
+
+The resulting table for A006617 covers $2\le n\le17$.
+At order 16 the intact biplane of weight 96~\cite{earlier} permits
+at most a singleton column. At order 17
+the cyclic construction supplies an extremal square with exactly one
+triangle of row pairs that can still meet. The respective increases
+in the avoiding maximum on passing from the square to the rectangle
+are one and three. Deleting any column of weight $d$ from an extremal
+$17\times18$ matrix leaves an avoiding square, so
+$105-d\le\Z(17,17)=102$ and $d\ge3$.
+Does every such matrix have a column of weight exactly three, so that
+deleting it leaves an extremal square? The arguments here
+do not determine $a(18)$.
+
+\section*{Data availability}
+The indexed table, labelled matrices, Python verification sources,
+Lean sources and verification records are held locally. The GitHub repository
+and Zenodo archive listed in the References are intended publication
+locations.
+The Zenodo placeholder will be replaced after the first publication
+on Zenodo, once the author supplies the verified official DOI.
+
+\section*{AI use disclosure}
+Large language models were used as research and drafting assistants
+during the A006617 study in December 2026. OpenAI Codex assisted throughout.
+The code review records identify ChatGPT, Claude, DeepSeek, Gemini,
+GLM, Grok, Meta, MiniMax, Mistral and Qwen. Manuscript reviews
+included ChatGPT, Claude, DeepSeek, Gemini, GLM and MiniMax.
+Some reports lack a consistent attribution. We give family names
+where supported because exact versions were not consistently recorded.
+
+\paragraph{Mathematical analysis.}
+Codex assisted with the grid restrictions, the cyclic
+construction, the intersection inequalities and the deduction for
+the square. It helped compare the arguments with the tabulated
+bounds and drafted the Lean proofs checked by the kernel.
+
+\paragraph{Algorithm and code.}
+Codex prepared the verifier and the validation tests. Code reviews
+prompted tests that deliberately skipped the arithmetic checks or
+substituted predicted counts for actual verification. The author ran
+the verifier locally. The recorded result table, witness checks, proofs
+and primary sources support the numerical claims. We did not use
+conversational assertions as numerical evidence.
+
+\paragraph{Manuscript.}
+Codex assisted in drafting the exposition and checking agreement
+between the formulas, formal statements and data. Manuscript reviews
+led to fuller derivations of the intersection counts and a more
+explicit account of the external inputs. Carlo Corti takes
+full scientific responsibility for the mathematical statements,
+algorithm, implementation, numerical results, validation boundaries
+and conclusions.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{oeis}
+N.~J.~A. Sloane, A006617, \emph{Zarankiewicz's problem},
+The On-Line Encyclopedia of Integer Sequences, formerly M4083.
+Definition in the comment by Sean A. Irvine, 17 May 2017.
+Snapshot and entry consulted 15 December 2026.
+\url{https://oeis.org/A006617}.
+
+\bibitem{square}
+N.~J.~A. Sloane, A006613, \emph{Zarankiewicz's problem} (square
+matrices, forbidden all-one $2\times3$ submatrix),
+The On-Line Encyclopedia of Integer Sequences, formerly M4484.
+Comment by Sean A. Irvine, 16 May 2017. Name clarified by Allan Bickle,
+1 November 2026. Snapshot consulted 15 December 2026.
+\url{https://oeis.org/history/view?seq=A006613&v=26}.
+
+\bibitem{kay}
+A. Kay, \emph{Efficient algorithms for the Zarankiewicz problem},
+research manuscript, Birmingham City University, 19 April 2016,
+Table A.2, p.~37. Consulted 15 December 2026.
+\url{https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf#page=37}.
+
+\bibitem{grid}
+E.~F. Assmus, Jr. and J.~E. Novillo Sardi,
+\emph{Generalized Steiner systems of type $3$-$(v,\{4,6\},1)$},
+in Finite Geometries and Designs, P.~J. Cameron, J.~W.~P. Hirschfeld
+and D.~R. Hughes (eds.), London Mathematical Society Lecture Note
+Series \textbf{49}, Cambridge University Press, 1981, 16--21.
+\url{https://doi.org/10.1017/CBO9781107325579.003}.
+
+\bibitem{earlier}
+C. Corti, \emph{Five Zarankiewicz thresholds from a single biplane},
+in \emph{A006613 Zarankiewicz thresholds and grid witnesses},
+version 1.0.1, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25228046}.
+
+\bibitem{roman}
+S. Roman, \emph{A problem of Zarankiewicz},
+Journal of Combinatorial Theory, Series A \textbf{18} (1975), no.~2, 187--198.
+\url{https://doi.org/10.1016/0097-3165(75)90007-2}.
+
+\bibitem{chm}
+G. Chen, D. Horsley and A. Mammoliti,
+\emph{Exact values for some unbalanced Zarankiewicz numbers},
+Journal of Graph Theory \textbf{106} (2024), no.~1, 81--109.
+\url{https://doi.org/10.1002/jgt.23068}.
+Preprint version arXiv:2202.05507v2, 9 April 2024,
+Theorems 1.1, 1.3 and 1.5.
+Preprint DOI \url{https://doi.org/10.48550/arXiv.2202.05507}.
+
+\bibitem{dgh}
+S. Davies, P. Gill and D. Horsley,
+\emph{Improved upper bounds on Zarankiewicz numbers},
+Discrete Mathematics \textbf{349} (2026), no.~5, 114924.
+\url{https://doi.org/10.1016/j.disc.2025.114924}.
+
+\bibitem{lean}
+The Lean developers, \emph{The Lean Language Reference},
+Lean 4.36.0, release of 16 November 2026.
+\url{https://lean-lang.org/doc/reference/latest/releases/v4.36.0/}.
+
+\bibitem{project}
+C. Corti, \emph{Six rectangular Zarankiewicz thresholds and a square of order 17},
+Planned GitHub repository and Zenodo archive, 2026 (DOI placeholder).
+\url{https://github.com/carcorti/A006617},
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+\end{thebibliography}
+\end{document}

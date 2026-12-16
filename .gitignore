@@ -1,0 +1,27 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Lean build products
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+
+# TeX intermediates only. Keep proof records and publication files.
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/paper/*.log
+
+# Local settings and editor backups
+.env
+.vscode/
+.DS_Store
+*~

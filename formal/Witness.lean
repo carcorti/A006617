@@ -1,0 +1,56 @@
+import Upper
+set_option autoImplicit false
+namespace Rect
+
+def matrix {m n : Nat} (v : Vector Nat m) : Mat (Fin m) (Fin n) :=
+  fun i j => (v[i]).testBit (n-1-j.val)
+
+def weightOf {m n : Nat} (M : Mat (Fin m) (Fin n)) :=
+  W M (List.finRange m) (List.finRange n)
+
+def witness17 : Mat (Fin 17) (Fin 18) := matrix #v[
+  0b100011100100100100,
+  0b010100110000100001,
+  0b010100000110001100,
+  0b001100001100110000,
+  0b001100100001000110,
+  0b100101010010010010,
+  0b010010011000010100,
+  0b010010000011100010,
+  0b001010100010011000,
+  0b001010010100000011,
+  0b100110001001001001,
+  0b010001101000001010,
+  0b010001000101010001,
+  0b001001010001101000,
+  0b001001001010000101,
+  0b000000111111000000,
+  0b000000000000111111]
+
+theorem valid17 : weightOf witness17 = 105 ∧ Avoid witness17 (List.finRange 18) := by
+  unfold Avoid
+  decide +kernel
+
+def witness16 : Mat (Fin 16) (Fin 17) := matrix #v[
+  0b01111000100010001,
+  0b10110100010001000,
+  0b11010010001000100,
+  0b11100001000100010,
+  0b10000111100010000,
+  0b01001011010001000,
+  0b00101101001000100,
+  0b00011110000100010,
+  0b10001000011110000,
+  0b01000100101101000,
+  0b00100010110100100,
+  0b00010001111000010,
+  0b10001000100001110,
+  0b01000100010010110,
+  0b00100010001011010,
+  0b00010001000111100]
+
+theorem valid16 : weightOf witness16 = 97 ∧ Avoid witness16 (List.finRange 17) := by
+  unfold Avoid
+  decide +kernel
+
+end Rect

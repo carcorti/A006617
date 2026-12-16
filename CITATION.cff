@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article. The date and version are proposed. The DOI is a placeholder pending deposit."
+type: software
+title: "A006617 rectangular Zarankiewicz thresholds and witnesses"
+authors:
+  - given-names: Carlo
+    family-names: Corti
+    email: carlo.corti@outlook.com
+abstract: "Six labelled matrices, Python verification and Lean proofs for rectangular Zarankiewicz thresholds, with an extremal square of order 17."
+repository-code: "https://github.com/carcorti/A006617"
+license: MIT
+version: "1.0"
+date-released: 2026-12-16
+doi: "10.5281/zenodo.xxxxxxxx"
+url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+keywords:
+  - Zarankiewicz problem
+  - OEIS A006617
+  - biplane
+  - Lean
+preferred-citation:
+  type: article
+  title: "Six rectangular Zarankiewicz thresholds and a square of order 17"
+  authors:
+    - given-names: Carlo
+      family-names: Corti
+  year: 2026
+  doi: "10.5281/zenodo.xxxxxxxx"
+  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"

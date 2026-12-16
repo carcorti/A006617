@@ -1,0 +1,8 @@
+n=12 weight=63 candidate=64 pairs=66 choices=18876
+n=13 weight=71 candidate=72 pairs=78 choices=28392
+n=14 weight=80 candidate=81 pairs=91 choices=41405
+n=15 weight=90 candidate=91 pairs=105 choices=58800
+n=16 weight=97 candidate=98 pairs=120 choices=81600
+n=17 weight=105 candidate=106 pairs=136 choices=110976
+PASS prefix 2..11, candidate 2..17, 596 pairs, 340049 choices, local arithmetic
+Upper bounds depend on proofs and Kay inputs. No optimality search.
